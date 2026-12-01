@@ -118,6 +118,7 @@ Skills follow the [Agent Skills](https://agentskills.io/specification) specifica
 | **parallel-mcp-setup** | Set up authenticated Parallel MCP connections; Bifrost Search MCP is the first supported path |
 | **parallel-web-search**      | CLI-backed search for explicit CLI use or when MCP is unavailable |
 | **parallel-web-extract**     | CLI-backed extraction for explicit CLI use or when MCP is unavailable |
+| **parallel-decide**          | CLI-backed yes/no, choice, and score answers grounded in current web evidence |
 | **parallel-api**             | Build on the Parallel API: choose an API, set up the key, write the integration, fix errors |
 | **parallel-search-evaluation** | Benchmark web search providers on your own workload. |
 | **parallel-deep-research**   | Comprehensive research and analysis                       |
@@ -137,6 +138,7 @@ Skills follow the [Agent Skills](https://agentskills.io/specification) specifica
 /parallel:parallel-web-search latest React 19 features
 /parallel:parallel-search-evaluation compare search providers on production questions
 /parallel:parallel-web-extract https://docs.parallel.ai
+/parallel:parallel-decide Will it rain in San Francisco tomorrow?
 /parallel:parallel-deep-research competitive landscape of AI code assistants
 /parallel:parallel-data-enrichment Apple, Microsoft, Google - get CEO names
 /parallel:parallel-findall AI startups that raised Series A in 2026

@@ -7,7 +7,7 @@ Differences between the two repos:
 - Cursor skills replace the trailing "## Setup" section (which has full
   install commands inline) with a brief "## If `parallel-cli` is not
   found" stanza that delegates to the cursor /parallel-setup command
-- Cursor has six CLI skills; setup/status/result are slash commands,
+- Cursor has seven CLI skills; setup/status/result are slash commands,
   not skills, so they are skipped. Search/extract descriptions use the CLI
   as the default because this package does not bundle the source's MCP.
 - Missing command wrappers are generated; existing wrappers and version
@@ -33,6 +33,7 @@ DEFAULT_CURSOR_REPO = REPO_ROOT.parent / "parallel-cursor-plugin"
 SKILLS_TO_SYNC = [
     "parallel-web-search",
     "parallel-web-extract",
+    "parallel-decide",
     "parallel-deep-research",
     "parallel-data-enrichment",
     "parallel-findall",
@@ -75,6 +76,12 @@ For other API/input errors, report the error without calling it a version proble
 # Skill → cursor command wrapper config. Heading-label is the noun the
 # command's body uses for $ARGUMENTS ("Query: ...", "URLs: ...", etc.).
 COMMAND_WRAPPERS = {
+    "parallel-decide": {
+        "command": "parallel-decide",
+        "title": "Web-grounded decisions",
+        "description": "Answer a yes/no, choice, or score question using current web evidence. Usage: /parallel-decide <question>",
+        "label": "Question",
+    },
     "parallel-web-search": {
         "command": "parallel-search",
         "title": "Web Search",
