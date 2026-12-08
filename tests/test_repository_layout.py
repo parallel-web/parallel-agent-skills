@@ -99,6 +99,15 @@ class RepositoryLayoutTestCase(unittest.TestCase):
             "https://parallel.ai/customer-terms", interface["termsOfServiceURL"]
         )
 
+    def test_codex_default_prompts_meet_submission_limits(self):
+        manifest = json.loads(CODEX_PLUGIN_MANIFEST.read_text(encoding="utf-8"))
+        prompts = manifest["interface"]["defaultPrompt"]
+
+        self.assertTrue(1 <= len(prompts) <= 3)
+        for prompt in prompts:
+            self.assertLessEqual(len(prompt), 128, prompt)
+            self.assertNotIn("@", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()

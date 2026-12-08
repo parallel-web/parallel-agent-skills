@@ -37,11 +37,9 @@
     "privacyPolicyURL": "https://parallel.ai/privacy-policy",
     "termsOfServiceURL": "https://parallel.ai/customer-terms",
     "defaultPrompt": [
-      "Search the web for the latest news on a topic",
-      "Run deep research on a complex question",
-      "Enrich a list of companies with CEO names and funding data",
-      "Find all AI startups that raised Series A in 2026",
-      "Monitor a competitor's pricing page for changes"
+      "Search the web for this week's biggest AI news and summarize it with sources",
+      "Read https://docs.parallel.ai/home and summarize what Parallel offers",
+      "Find recent articles comparing Python web frameworks and cite them"
     ]
   }
 }
