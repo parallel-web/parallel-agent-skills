@@ -1,7 +1,7 @@
 {
   "name": "parallel",
   "displayName": "Parallel",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Search the web, read pages, research questions, and assess claims through Parallel's MCP server. Search, Fetch, and Decisions work without an account; Research requires sign-in. Includes CLI skills for deep research, enrichment, FindAll, and monitoring.",
   "author": {
     "name": "Parallel Web Systems",
@@ -21,7 +21,23 @@
     "ai-tools",
     "content-extraction",
     "entity-discovery",
-    "web-monitoring"
+    "web-monitoring",
+    "web search",
+    "web research",
+    "web scraping",
+    "deep research",
+    "fact check",
+    "find sources",
+    "data extraction",
+    "company research",
+    "market research",
+    "API docs",
+    "search the web",
+    "web scraper",
+    "fact-check",
+    "citations",
+    "data enrichment",
+    "web monitoring"
   ],
   "skills": "./skills",
   "mcpServers": {

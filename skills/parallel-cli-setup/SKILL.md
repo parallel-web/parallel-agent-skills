@@ -1,6 +1,6 @@
 ---
 name: parallel-cli-setup
-description: Set up and maintain the Parallel CLI (install, auth, balance, skills install)
+description: Install or upgrade the Parallel CLI, authenticate, and check the account balance.
 user-invocable: true
 metadata:
   author: parallel
@@ -100,19 +100,9 @@ parallel-cli balance add <AMOUNT_IN_CENTS>
 
 Make it clear that a payment method should have been added to the organization. If not, the user can go to <https://platform.parallel.ai/settings> to add one.
 
-## Step 4: Install the Parallel skills
+## Step 4: Suggest a first run
 
-Install the skills for the user:
-
-```bash
-parallel-cli skills install
-```
-
-The user may need to restart their agent if it doesn't support hot reloading.
-
-## Step 5: Suggest a first run
-
-Prompt the user to use the newly installed skills to run a search or extract right away. Suggest one of (use `$` instead of `/` for Codex):
+Suggest a task using a skill already available in the current client. Use `$` instead of `/` for Codex.
 
 - `/parallel-web-search <query>` — fast web search
 - `/parallel-web-extract <url>` — extract content from a URL

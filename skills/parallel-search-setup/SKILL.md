@@ -1,6 +1,6 @@
 ---
 name: parallel-search-setup
-description: Set up, authenticate, verify, or troubleshoot Parallel MCP, including the Claude, Codex, and Antigravity plugins. Use when the user installs the plugin, says "set up Parallel Search", reports missing tools, authentication failures, or rate limits. For authenticated gateway deployments use parallel-mcp-setup; for CLI-backed skills use parallel-cli-setup.
+description: Set up, authenticate, verify, or troubleshoot Parallel MCP, including the Claude, Codex, and Antigravity plugins. Use when the user installs the plugin, says "set up Parallel Search", reports missing tools, authentication failures, or rate limits. For CLI-backed skills use parallel-cli-setup.
 ---
 
 # Parallel MCP setup and usage
@@ -78,13 +78,14 @@ changes and rerun `agy plugin install ./plugins/antigravity/parallel`.
 
 ## Skills-only installation
 
-Installing with `parallel-cli skills install` or Codex's skill installer does
-not register the MCP server. Before verification, check the current client's
-registered servers. Preserve an existing connection unless the user asks to
-change it. Installing skills alone does not opt the user into the Claude
-plugin migration or billed MCP access.
+Installing skills alone does not register an MCP server or opt the user into
+billed access. Check the current client's registered servers and preserve an
+existing connection unless the user asks to change it.
 
-If no server is registered:
+If no server is registered, explain that a user-scoped connection applies
+across projects and ask for explicit approval before registering it. If the
+user declines or does not answer, leave the configuration unchanged.
+After approval, use the command for the current client.
 
 - **Claude Code:** `claude mcp add --scope user --transport http parallel-search https://mcp.parallel.ai/mcp`
 - **Codex:** `codex mcp add parallel-search --url https://mcp.parallel.ai/mcp`
@@ -154,12 +155,12 @@ into the limit:
 - **Async deep research, enrichment, FindAll, Monitor:** these workflows run
   through `parallel-cli` via this plugin's existing skills. Start with
   `parallel-cli-setup`.
-- **Gateway deployments:** for an authenticated connection behind Bifrost, use
-  `parallel-mcp-setup`.
 
 Keep the plugin-provided server anonymous; do not edit the installed plugin's
-`.mcp.json`. For authenticated access, add a separate user-scoped connection.
-Ask which authentication method the user prefers before configuring it:
+`.mcp.json`. For authenticated access, explain that a separate user-scoped
+connection applies across projects. Ask for approval before adding it.
+If the user agrees, ask which authentication method they prefer. Otherwise
+leave the configuration unchanged.
 
 - **OAuth:** add `https://mcp.parallel.ai/mcp?login` as an HTTP server named
   `parallel-search-auth` in the current client. In Claude Code, run

@@ -17,10 +17,9 @@ CODEX_PLUGIN_MANIFEST = REPO_ROOT / ".codex-plugin" / "plugin.json"
 
 class RepositoryLayoutTestCase(unittest.TestCase):
     def test_skill_directory_matches_frontmatter_name(self):
-        for skill_directory in sorted(SKILLS_ROOT.iterdir()):
-            skill_file = skill_directory / "SKILL.md"
-            if not skill_file.is_file():
-                continue
+        roots = (SKILLS_ROOT, REPO_ROOT / "standalone-skills")
+        for skill_file in sorted(path for root in roots for path in root.glob("*/SKILL.md")):
+            skill_directory = skill_file.parent
 
             match = re.search(
                 r"^name:\s*([^\s]+)\s*$",
@@ -82,6 +81,29 @@ class RepositoryLayoutTestCase(unittest.TestCase):
             "type": "http",
             "url": "https://mcp.parallel.ai/mcp/claude",
         }, servers["parallel-search"])
+
+    def test_bifrost_is_available_outside_the_claude_plugin(self):
+        def skill_names(roots):
+            if isinstance(roots, str):
+                roots = [roots]
+            return {
+                path.parent.name
+                for root in roots
+                for path in (REPO_ROOT / root).glob("*/SKILL.md")
+            }
+
+        claude = json.loads(CLAUDE_PLUGIN_MANIFEST.read_text())
+        marketplace = json.loads(CLAUDE_MARKETPLACE.read_text())["plugins"][0]
+        # Claude always discovers skills/ in addition to custom manifest paths.
+        bundled = skill_names("skills") | skill_names(claude.get("skills", []))
+        bundled |= skill_names(marketplace.get("skills", []))
+        self.assertNotIn("parallel-mcp-setup", bundled)
+        self.assertIn("parallel-search-evaluation", bundled)
+
+        codex = json.loads(CODEX_PLUGIN_MANIFEST.read_text())
+        self.assertIn("parallel-mcp-setup", skill_names(codex["skills"]))
+        extra_paths = json.loads((REPO_ROOT / "skills.sh.json").read_text())["paths"]
+        self.assertIn("parallel-mcp-setup", skill_names(extra_paths))
 
     def test_claude_marketplace_uses_productivity_category(self):
         marketplace = json.loads(CLAUDE_MARKETPLACE.read_text(encoding="utf-8"))

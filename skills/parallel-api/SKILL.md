@@ -255,7 +255,7 @@ Field-by-field tables: `https://docs.parallel.ai/search/migrate-to-parallel.md`
 
 ## Evaluate Parallel
 
-To compare Parallel with another provider or a benchmark, use the `parallel-search-evaluation` skill: `npx skills add parallel-web/parallel-agent-skills --skill parallel-search-evaluation`, or read `https://skills.parallel.ai/parallel-search-evaluation/SKILL.md`.
+To compare Parallel with another provider or a benchmark, use the bundled `parallel-search-evaluation` skill if available.
 
 ## Webhooks
 

@@ -103,7 +103,11 @@ class AntigravityReleaseTestCase(unittest.TestCase):
         (plugin / "private-notes.txt").write_text("must not ship\n")
         self.run_script("scripts/build.ts", "archives", "--version", self.version, "--output", "release-assets")
         output = self.repo / "release-assets"
-        skill_dirs = [p for p in (self.repo / "skills").iterdir() if (p / "SKILL.md").is_file()]
+        skill_dirs = [
+            skill.parent
+            for root in ("skills", "standalone-skills")
+            for skill in (self.repo / root).glob("*/SKILL.md")
+        ]
         expected = {f"{p.name}-{self.version}.zip" for p in skill_dirs}
         plugin_archive = f"parallel-antigravity-{self.version}.zip"
         self.assertEqual(expected | {plugin_archive}, {p.name for p in output.iterdir()})

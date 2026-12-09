@@ -13,13 +13,17 @@ Identify the target Bifrost instance, its configuration source (dashboard or `co
 
 Confirm access to Bifrost management and a Parallel account credential. These are separate from the downstream agent's Bifrost credential. If access or a secret is missing, prepare the configuration and report what is needed without claiming installation succeeded. Keep secrets in the deployment's secret manager or environment; never put them in skill files, source control, prompts, or tool arguments.
 
+Before changing the gateway, describe the proposed changes, affected clients
+and tools, and ask the gateway administrator for explicit approval. If approval
+is missing, leave the gateway unchanged and provide the proposed configuration.
+
 ## 2. Configure the authenticated connection
 
 Use `https://mcp.parallel.ai/mcp?login`, which requires authentication. Choose Headers auth for a shared Parallel API key, or Bifrost's OAuth flow when that is the deployment's chosen authentication method. Do not change an authentication failure into an unauthenticated connection.
 
 For shared-key configuration, provision `PARALLEL_MCP_AUTHORIZATION` in the **Bifrost server environment** with the complete value `Bearer <Parallel API key>`. The `env.` reference substitutes the whole header value; it does not prepend `Bearer`.
 
-In **MCP Gateway → New MCP Server**, choose HTTP, the URL above, and Headers auth. Use a client name without hyphens, such as `parallel_search`. Set `Authorization` to the environment-variable reference using the UI's env-var picker. For a fresh setup, use the wildcard tool setting (`["*"]` in the example below) so Bifrost can discover new default tools from Parallel MCP. Apply deployment-specific restrictions through Bifrost's tool and virtual key settings.
+In **MCP Gateway → New MCP Server**, choose HTTP, the URL above, and Headers auth. Use a client name without hyphens, such as `parallel_search`. Set `Authorization` to the environment-variable reference using the UI's env-var picker. For a fresh setup, allow only `web_search` and `web_fetch`. If the administrator requests additional tools, confirm their names and list each one explicitly. Preserve any narrower restrictions on virtual keys.
 
 For a file-managed deployment, merge this client entry into the existing `mcp.client_configs` array:
 
@@ -33,7 +37,7 @@ For a file-managed deployment, merge this client entry into the existing `mcp.cl
     "Authorization": "env.PARALLEL_MCP_AUTHORIZATION"
   },
   "is_ping_available": false,
-  "tools_to_execute": ["*"]
+  "tools_to_execute": ["web_search", "web_fetch"]
 }
 ```
 
@@ -41,9 +45,9 @@ For OAuth, use the same endpoint and tool settings. Choose **OAuth 2.0** in the 
 
 ### Migrate an existing connection
 
-Bifrost treats the URL and auth type as immutable. Create a replacement with a distinct client name and leave **Allow by Default** off while you set it up. Carry over the [search overrides](./references/gateway-controls.md#migrate-existing-search-mcp-overrides), allowed tools (`tools_to_execute`), and automatic approvals (`tools_to_auto_execute`). For a wildcard in either setting, list the tools it allowed or auto-approved on the old client if the replacement would expand that set. Verify the upstream connection.
+Bifrost treats the URL and auth type as immutable. Create a replacement with a distinct client name and leave **Allow by Default** off while you set it up. Carry over the [search overrides](./references/gateway-controls.md#migrate-existing-search-mcp-overrides), allowed tools (`tools_to_execute`), and automatic approvals (`tools_to_auto_execute`). Replace any wildcard in either setting with the exact tools it allowed or auto-approved on the old client. Verify the upstream connection.
 
-For each [virtual key](https://docs.getbifrost.ai/features/governance/mcp-tools#setting-mcp-tool-restrictions) with an explicit binding to the old client, add a binding for the replacement alongside it. Copy the allowed tool list, including an empty list that blocks access. If a wildcard would grant additional tools, use the old grant's tool set explicitly. Keep the old and unrelated bindings in place.
+For each [virtual key](https://docs.getbifrost.ai/features/governance/mcp-tools#setting-mcp-tool-restrictions) with an explicit binding to the old client, add a binding for the replacement alongside it. Copy the allowed tool list, including an empty list that blocks access. Expand any wildcard to the exact tools the old grant allowed. Keep the old and unrelated bindings in place.
 
 After all replacement bindings are in place, enable **Allow by Default** on the replacement only if the old client used it and keys that inherit defaults get the same tools. Verify the replacement with both restricted keys and keys that inherit access.
 
