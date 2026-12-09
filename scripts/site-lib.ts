@@ -11,7 +11,7 @@ import { renderIndexPage } from "./site-templates.ts";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export const REPO_ROOT = resolve(__dirname, "..");
-const SKILL_ROOTS = [join(REPO_ROOT, "skills"), join(REPO_ROOT, "standalone-skills")];
+export const SKILLS_DIR = join(REPO_ROOT, "skills");
 export const VERSION_FILE = join(REPO_ROOT, "VERSION");
 const ANTIGRAVITY_PLUGIN_DIR = join(REPO_ROOT, "plugins", "antigravity", "parallel");
 export const SITE_URL = "https://skills.parallel.ai";
@@ -157,7 +157,8 @@ function walkFiles(directory: string): string[] {
 }
 
 function skillDirectories(): string[] {
-  return SKILL_ROOTS.flatMap((root) => readdirSync(root).map((entry) => join(root, entry)))
+  return [SKILLS_DIR, join(REPO_ROOT, "standalone-skills")]
+    .flatMap((root) => readdirSync(root).map((entry) => join(root, entry)))
     .filter((path) => statSync(path).isDirectory() && existsSync(join(path, "SKILL.md")))
     .sort((a, b) => basename(a).localeCompare(basename(b)));
 }
@@ -210,6 +211,7 @@ export function collectSkills(): SkillData[] {
     const skillText = readFileSync(join(skillDir, "SKILL.md"), "utf8");
     const { metadata, body } = parseFrontmatter(skillText);
 
+    const directory = relative(SKILLS_DIR, skillDir);
     const name = typeof metadata.name === "string" ? metadata.name : basename(skillDir);
     const description = metadata.description;
     if (typeof description !== "string" || !description) {
@@ -224,7 +226,7 @@ export function collectSkills(): SkillData[] {
 
     skills.push({
       name,
-      directory: skillDir,
+      directory,
       description,
       metadata,
       body,
@@ -398,7 +400,7 @@ export function buildSite(outputDirInput: string): void {
 
   for (const skill of skills) {
     const destination = join(outputDir, skill.name);
-    cpSync(skill.directory, destination, { recursive: true });
+    cpSync(join(SKILLS_DIR, skill.directory), destination, { recursive: true });
     jsonDump(
       join(destination, "manifest.json"),
       buildManifestPayload(skill, repositoryVersion, latestReleaseVersion, commitSha),
@@ -425,9 +427,10 @@ export async function buildArchives(outputDirInput: string, version: string): Pr
     throw new Error(`Antigravity plugin version ${pluginManifest.version} does not match archive version ${version}`);
   }
 
-  const packages = collectSkills().map(({ name, directory }) => ({
-    filename: `${name}-${version}.zip`, directory, prefix: name, files: walkFiles(directory),
-  }));
+  const packages = collectSkills().map((skill) => {
+    const skillDir = join(SKILLS_DIR, skill.directory);
+    return { filename: `${skill.name}-${version}.zip`, directory: skillDir, prefix: skill.name, files: walkFiles(skillDir) };
+  });
   // Keep the standalone package independent of root skills and authoring files.
   const pluginFiles = ["plugin.json", "mcp_config.json", "README.md", "LICENSE", "icon.svg"]
     .map((name) => join(ANTIGRAVITY_PLUGIN_DIR, name));

@@ -89,7 +89,7 @@ class RepositoryLayoutTestCase(unittest.TestCase):
             return {
                 path.parent.name
                 for root in roots
-                for path in (REPO_ROOT / root).glob("*/SKILL.md")
+                for path in (REPO_ROOT / root).rglob("SKILL.md")
             }
 
         claude = json.loads(CLAUDE_PLUGIN_MANIFEST.read_text())

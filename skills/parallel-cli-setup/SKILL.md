@@ -102,9 +102,4 @@ Make it clear that a payment method should have been added to the organization. 
 
 ## Step 4: Suggest a first run
 
-Suggest a task using a skill already available in the current client. Use `$` instead of `/` for Codex.
-
-- `/parallel-web-search <query>` — fast web search
-- `/parallel-web-extract <url>` — extract content from a URL
-- `/parallel-deep-research <topic>` — comprehensive research
-- `/parallel-data-enrichment <list>` — enrich a list of entities
+Suggest a first task, such as searching the web or extracting a page. Use a skill already available in the current client and the command name it displays.

@@ -9,6 +9,10 @@ First inspect the current client's registered server and URL. The internal
 server name `parallel-search` is shared across distributions and does not tell
 you whether the connection is anonymous or authenticated.
 
+Before registering any user-scoped MCP connection, explain that it applies
+across all projects and ask for explicit approval. Without approval, leave
+the configuration unchanged.
+
 ## Claude plugin
 
 The Claude plugin declares `parallel-search` inline in
@@ -79,13 +83,10 @@ changes and rerun `agy plugin install ./plugins/antigravity/parallel`.
 ## Skills-only installation
 
 Installing skills alone does not register an MCP server or opt the user into
-billed access. Check the current client's registered servers and preserve an
-existing connection unless the user asks to change it.
+the Claude plugin migration or billed MCP access. Preserve existing connections
+unless the user asks to change them.
 
-If no server is registered, explain that a user-scoped connection applies
-across projects and ask for explicit approval before registering it. If the
-user declines or does not answer, leave the configuration unchanged.
-After approval, use the command for the current client.
+If no server is registered and the user approves, use the appropriate command.
 
 - **Claude Code:** `claude mcp add --scope user --transport http parallel-search https://mcp.parallel.ai/mcp`
 - **Codex:** `codex mcp add parallel-search --url https://mcp.parallel.ai/mcp`
@@ -157,10 +158,8 @@ into the limit:
   `parallel-cli-setup`.
 
 Keep the plugin-provided server anonymous; do not edit the installed plugin's
-`.mcp.json`. For authenticated access, explain that a separate user-scoped
-connection applies across projects. Ask for approval before adding it.
-If the user agrees, ask which authentication method they prefer. Otherwise
-leave the configuration unchanged.
+`.mcp.json`. For authenticated access, ask which authentication method the
+user prefers before adding a separate user-scoped connection with their approval.
 
 - **OAuth:** add `https://mcp.parallel.ai/mcp?login` as an HTTP server named
   `parallel-search-auth` in the current client. In Claude Code, run
