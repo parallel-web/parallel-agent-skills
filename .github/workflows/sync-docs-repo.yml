@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "skills/**"
+      - "standalone-skills/**"
   workflow_dispatch:
 
 jobs:
@@ -29,6 +30,7 @@ jobs:
           rm -rf docs/.mintlify/skills
           mkdir -p docs/.mintlify
           cp -R skills docs/.mintlify/skills
+          cp -R standalone-skills/. docs/.mintlify/skills/
 
       - name: Create PR
         uses: peter-evans/create-pull-request@v7

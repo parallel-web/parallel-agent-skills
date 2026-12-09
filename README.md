@@ -13,7 +13,7 @@ You can use the first without ever setting up the second.
 
 Claude Search, Fetch, and Decisions work without a Parallel account, subject to anonymous usage limits. Research requires a Parallel account with sufficient balance. No API key or local CLI is needed for MCP tools. Codex and Antigravity retain anonymous search and fetch with no account required.
 
-The execution skills require `parallel-cli` (installed, authenticated, and funded). The [`parallel-cli-setup`](skills/parallel-cli-setup/SKILL.md) skill walks an agent through install, auth, balance, and skills install end-to-end — install the plugin/skills below, then run `/parallel:parallel-cli-setup` from your agent.
+The execution skills require an installed, authenticated, and funded `parallel-cli`. After installing the plugin, run [`/parallel:parallel-cli-setup`](skills/parallel-cli-setup/SKILL.md) to set up the CLI and check your balance.
 
 `migrate-to-parallel` updates an application's own web-data integration. It uses the appropriate Parallel API or SDK and needs `PARALLEL_API_KEY` only for an explicitly authorized live smoke test.
 
@@ -120,12 +120,12 @@ Useful endpoints:
 
 ## Skills
 
-Skills follow the [Agent Skills](https://agentskills.io/specification) specification and double as Claude Code slash commands.
+Skills follow the [Agent Skills](https://agentskills.io/specification) specification. Skills bundled with the Claude plugin also work as Claude Code slash commands.
 
 | Skill                        | Description                                               |
 | ---------------------------- | --------------------------------------------------------- |
 | **parallel-search-setup**    | Verify and troubleshoot Parallel MCP; sign in for Research     |
-| **parallel-mcp-setup** | Connect Bifrost to authenticated Parallel MCP |
+| [**parallel-mcp-setup**](standalone-skills/parallel-mcp-setup/SKILL.md) | Connect Bifrost to authenticated Parallel MCP. Available separately and in Codex. |
 | **parallel-web-search**      | CLI-backed search for explicit CLI use or when MCP is unavailable |
 | **parallel-web-extract**     | CLI-backed extraction for explicit CLI use or when MCP is unavailable |
 | **parallel-decide**          | CLI-backed yes/no, choice, and score answers grounded in current web evidence |

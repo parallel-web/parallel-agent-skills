@@ -37,7 +37,7 @@ pre-commit run --all-files
 
 ## CDN build
 
-The live catalog at `skills.parallel.ai` is generated from `skills/` on every push to `main`.
+The live catalog at `skills.parallel.ai` is generated from `skills/` and `standalone-skills/` on every push to `main`. Claude discovers every skill under `skills/`. Keep gateway setup in `standalone-skills/` so it remains available separately.
 
 Install JS tooling once per clone:
 

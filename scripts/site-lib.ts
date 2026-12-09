@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, cpSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import archiver from "archiver";
@@ -157,10 +157,10 @@ function walkFiles(directory: string): string[] {
 }
 
 function skillDirectories(): string[] {
-  return readdirSync(SKILLS_DIR)
-    .map((entry) => join(SKILLS_DIR, entry))
+  return [SKILLS_DIR, join(REPO_ROOT, "standalone-skills")]
+    .flatMap((root) => readdirSync(root).map((entry) => join(root, entry)))
     .filter((path) => statSync(path).isDirectory() && existsSync(join(path, "SKILL.md")))
-    .sort();
+    .sort((a, b) => basename(a).localeCompare(basename(b)));
 }
 
 export function semverKey(version: string): [number, number, number] {
@@ -212,7 +212,7 @@ export function collectSkills(): SkillData[] {
     const { metadata, body } = parseFrontmatter(skillText);
 
     const directory = relative(SKILLS_DIR, skillDir);
-    const name = typeof metadata.name === "string" ? metadata.name : directory;
+    const name = typeof metadata.name === "string" ? metadata.name : basename(skillDir);
     const description = metadata.description;
     if (typeof description !== "string" || !description) {
       throw new SkillError(`${join(skillDir, "SKILL.md")} is missing description`);
