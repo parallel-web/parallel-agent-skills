@@ -6,15 +6,15 @@
     "url": "https://parallel.ai"
   },
   "metadata": {
-    "description": "Search the web, read pages, research questions, and assess claims through Parallel's MCP server. Search, Fetch, and Decisions work without an account; Research requires sign-in. Includes CLI skills for deep research, enrichment, FindAll, and monitoring.",
-    "version": "0.13.1",
+    "description": "Web search, web research, and web scraping for public pages. Search the web and read pages without an account. Find sources for a fact check or competitor analysis. Use Parallel as a web scraper for data extraction from pricing pages. Fact-check code examples against API docs. Sign in for deep research with citations. CLI skills add data enrichment, FindAll, and web monitoring for company research and market research. Eligible users can search flights and use Shopping for price comparison.",
+    "version": "0.13.2",
     "pluginRoot": "./"
   },
   "plugins": [
     {
       "name": "parallel",
-      "description": "Search the web, read pages, research questions, and assess claims through Parallel's MCP server. Search, Fetch, and Decisions work without an account; Research requires sign-in. Includes CLI skills for deep research, enrichment, FindAll, and monitoring.",
-      "version": "0.13.1",
+      "description": "Web search, web research, and web scraping for public pages. Search the web and read pages without an account. Find sources for a fact check or competitor analysis. Use Parallel as a web scraper for data extraction from pricing pages. Fact-check code examples against API docs. Sign in for deep research with citations. CLI skills add data enrichment, FindAll, and web monitoring for company research and market research. Eligible users can search flights and use Shopping for price comparison.",
+      "version": "0.13.2",
       "source": "./",
       "author": {
         "name": "Parallel Web Systems",
