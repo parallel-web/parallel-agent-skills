@@ -18,13 +18,13 @@ Check whether the CLI exists:
 command -v parallel-cli
 ```
 
-If the user only wants to try the CLI, offer `npx --yes parallel-web-cli@latest search --help` or `uvx --python 3.12 --from parallel-web-tools parallel-cli extract --help`. Both show help without signing in. Neither puts `parallel-cli` on the user’s PATH.
+If the user only wants to try the CLI, offer `npx --yes parallel-web-cli@latest search --help` or `uvx --python 3.12 --from parallel-web-tools parallel-cli extract --help`. Both show help without signing in. Prefer `uvx` on Windows arm64 or when `unzip` is missing on macOS or Linux. Neither puts `parallel-cli` on the user’s PATH.
 
 For skills that call `parallel-cli`, install it if missing:
 
 1. macOS only: `brew install parallel-web/tap/parallel-cli`
 2. Linux/macOS/Windows (uv): `uv tool install "parallel-web-tools[cli]"`
-3. Linux/macOS/Windows (npm): `npm install -g parallel-web-cli`
+3. macOS/Linux x64 or arm64 with `unzip`, or Windows x64 (npm, Node.js 18+): `npm install -g parallel-web-cli`
 4. Linux/macOS/Windows (pipx): `pipx install "parallel-web-tools[cli]" && pipx ensurepath`
 
 When `parallel-cli` is present, require version `>=0.9.2`. If older, identify the install method before advising an update. Use `command -v parallel-cli`, then inspect `readlink "$(command -v parallel-cli)"` if it is a symlink. Paths under `~/.local/share/uv/
