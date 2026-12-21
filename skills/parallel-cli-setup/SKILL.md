@@ -18,7 +18,9 @@ Check whether the CLI exists:
 command -v parallel-cli
 ```
 
-If missing, install with any of these methods:
+If the user only wants to try the CLI, offer `npx --yes parallel-web-cli@latest search --help` or `uvx --python 3.12 --from parallel-web-tools parallel-cli extract --help`. Both show help without signing in. Neither puts `parallel-cli` on the user’s PATH.
+
+For skills that call `parallel-cli`, install it if missing:
 
 1. macOS only: `brew install parallel-web/tap/parallel-cli`
 2. Linux/macOS/Windows (uv): `uv tool install "parallel-web-tools[cli]"`

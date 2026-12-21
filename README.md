@@ -17,6 +17,8 @@ The execution skills require an installed, authenticated, and funded `parallel-c
 
 `migrate-to-parallel` updates an application's own web-data integration. It uses the appropriate Parallel API or SDK and needs `PARALLEL_API_KEY` only for an explicitly authorized live smoke test.
 
+To preview the CLI without a global install, run `npx --yes parallel-web-cli@latest search --help` or `uvx --python 3.12 --from parallel-web-tools parallel-cli extract --help`. These commands show help without signing in.
+
 ## Installation
 
 ### Agent Skills
