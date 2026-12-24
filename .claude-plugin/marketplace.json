@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Web search, web research, and web scraping for public pages. Search the web and read pages without an account. Find sources for a fact check or competitor analysis. Use Parallel as a web scraper for data extraction from pricing pages. Fact-check code examples against API docs. Sign in for deep research with citations. CLI skills add data enrichment, FindAll, and web monitoring for company research and market research. Eligible users can search flights and use Shopping for price comparison.",
-    "version": "0.13.2",
+    "version": "0.13.3",
     "pluginRoot": "./"
   },
   "plugins": [
     {
       "name": "parallel",
       "description": "Web search, web research, and web scraping for public pages. Search the web and read pages without an account. Find sources for a fact check or competitor analysis. Use Parallel as a web scraper for data extraction from pricing pages. Fact-check code examples against API docs. Sign in for deep research with citations. CLI skills add data enrichment, FindAll, and web monitoring for company research and market research. Eligible users can search flights and use Shopping for price comparison.",
-      "version": "0.13.2",
+      "version": "0.13.3",
       "source": "./",
       "author": {
         "name": "Parallel Web Systems",
