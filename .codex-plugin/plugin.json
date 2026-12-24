@@ -22,7 +22,7 @@
     "content-extraction"
   ],
   "skills": ["./skills/", "./standalone-skills/"],
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Parallel",
     "shortDescription": "Web search, deep research, data enrichment, entity discovery, and web monitoring",

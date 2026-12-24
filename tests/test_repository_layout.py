@@ -66,8 +66,18 @@ class RepositoryLayoutTestCase(unittest.TestCase):
         self.assertEqual("https://mcp.parallel.ai/mcp", server["url"])
         self.assertEqual({"type", "url"}, set(server))
 
+    def test_codex_exposes_parallel_tools_directly(self):
+        # Codex defers MCP tools behind tool search by default; omitting the deferred surface
+        # lists Parallel's tools and server instructions next to Codex's built-in web tool.
         manifest = json.loads(CODEX_PLUGIN_MANIFEST.read_text(encoding="utf-8"))
-        self.assertEqual("./.mcp.json", manifest["mcpServers"])
+        self.assertEqual("./.codex-plugin/mcp.json", manifest["mcpServers"])
+        codex = json.loads((REPO_ROOT / manifest["mcpServers"]).read_text(encoding="utf-8"))
+        canonical = json.loads(MCP_CONFIG.read_text(encoding="utf-8"))["mcpServers"]
+
+        self.assertEqual(["parallel-search"], list(codex["mcpServers"]))
+        server = dict(codex["mcpServers"]["parallel-search"])
+        self.assertEqual(["deferred"], server.pop("omit_tools_from"))
+        self.assertEqual(canonical["parallel-search"], server)
 
     def test_claude_override_replaces_anonymous_server_without_duplicates(self):
         # Claude loads root .mcp.json first, then merges manifest servers by name.

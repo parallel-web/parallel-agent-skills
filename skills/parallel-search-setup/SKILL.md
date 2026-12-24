@@ -158,7 +158,7 @@ into the limit:
   `parallel-cli-setup`.
 
 Keep the plugin-provided server anonymous; do not edit the installed plugin's
-`.mcp.json`. For authenticated access, ask which authentication method the
+MCP configuration. For authenticated access, ask which authentication method the
 user prefers before adding a separate user-scoped connection with their approval.
 
 - **OAuth:** add `https://mcp.parallel.ai/mcp?login` as an HTTP server named

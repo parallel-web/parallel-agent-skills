@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "parallel-search": {
+      "type": "http",
+      "url": "https://mcp.parallel.ai/mcp",
+      "omit_tools_from": [
+        "deferred"
+      ]
+    }
+  }
+}
